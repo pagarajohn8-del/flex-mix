@@ -59,7 +59,7 @@ class DeckUi(val deck: Deck, private val isB: Boolean) {
         loaded = true; loading = false; error = null
     }
 
-    fun setTempo(v: Double) {
+    fun applyTempo(v: Double) {
         tempo = v
         deck.tempo = v
         pitch = ((v - 0.8) / 0.4).toFloat().coerceIn(0f, 1f)
@@ -78,10 +78,10 @@ class DeckUi(val deck: Deck, private val isB: Boolean) {
 
     fun setVolume(v: Float) { vol = v; deck.volume = v }
 
-    fun setFilter(v: Float) { filter = v; deck.filter = v * 2f - 1f }
+    fun applyFilter(v: Float) { filter = v; deck.filter = v * 2f - 1f }
 
-    fun setFx(type: Int) { fx = type; deck.fxType = type }
-    fun setFxWet(w: Float) { fxWet = w; deck.fxWet = w }
+    fun applyFx(type: Int) { fx = type; deck.fxType = type }
+    fun applyFxWet(w: Float) { fxWet = w; deck.fxWet = w }
 
     fun toggleVocal() { vocalOn = !vocalOn; deck.gainVocal = if (vocalOn) 1f else 0f }
     fun toggleBass() { bassOn = !bassOn; deck.gainBass = if (bassOn) 1f else 0f }

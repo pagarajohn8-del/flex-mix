@@ -87,11 +87,11 @@ fun DjScreen(engine: MixerEngine, decks: Array<DeckUi>, onLoad: (Int) -> Unit, o
                 Row(Modifier.fillMaxWidth().height(44.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("FILTER", color = DeckA, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                        HFader(decks[0].filter, { decks[0].setFilter(it) }, DeckA, Modifier.fillMaxWidth().height(28.dp), detent = 0.5f)
+                        HFader(decks[0].filter, { decks[0].applyFilter(it) }, DeckA, Modifier.fillMaxWidth().height(28.dp), detent = 0.5f)
                     }
                     Column(Modifier.weight(1f)) {
                         Text("FILTER", color = DeckB, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                        HFader(decks[1].filter, { decks[1].setFilter(it) }, DeckB, Modifier.fillMaxWidth().height(28.dp), detent = 0.5f)
+                        HFader(decks[1].filter, { decks[1].applyFilter(it) }, DeckB, Modifier.fillMaxWidth().height(28.dp), detent = 0.5f)
                     }
                 }
                 Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -191,7 +191,7 @@ private fun DeckPanel(
             }
             Pad("SYNC", ui.color, Modifier.weight(1f).fillMaxHeight()) {
                 engine.sync(deck)
-                ui.setTempo(deck.tempo)
+                ui.applyTempo(deck.tempo)
             }
             Pad("LOAD", ui.color, Modifier.weight(1f).fillMaxHeight()) { onLoad() }
         }
@@ -237,12 +237,12 @@ private fun DeckPanel(
         Row(Modifier.fillMaxWidth().height(38.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             val fxNames = listOf("OFF", "ECHO", "FLANGE", "REVERB", "CRUSH")
             for (i in fxNames.indices) {
-                Pad(fxNames[i], ui.color, Modifier.weight(1f).fillMaxHeight(), active = ui.fx == i) { ui.setFx(i) }
+                Pad(fxNames[i], ui.color, Modifier.weight(1f).fillMaxHeight(), active = ui.fx == i) { ui.applyFx(i) }
             }
         }
         Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("FX", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(44.dp))
-            HFader(ui.fxWet, { ui.setFxWet(it) }, ui.color, Modifier.weight(1f).height(28.dp))
+            HFader(ui.fxWet, { ui.applyFxWet(it) }, ui.color, Modifier.weight(1f).height(28.dp))
         }
         ui.error?.let { Text(it, color = Color(0xFFFF6B6B), fontSize = 11.sp) }
     }
