@@ -2,7 +2,6 @@ name: Build APK
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -17,15 +16,23 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Find project folder
+        id: loc
+        run: |
+          f=$(find . -name settings.gradle.kts -not -path "./.git/*" | head -1)
+          if [ -z "$f" ]; then echo "settings.gradle.kts not found"; ls -R | head -50; exit 1; fi
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+          echo "Project is in $(dirname "$f")"
 
       - name: Build release APK
-        run: ./gradlew assembleRelease --stacktrace
+        working-directory: ${{ steps.loc.outputs.dir }}
+        run: gradle assembleRelease --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: PenflexMix-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: ${{ steps.loc.outputs.dir }}/app/build/outputs/apk/release/*.apk
