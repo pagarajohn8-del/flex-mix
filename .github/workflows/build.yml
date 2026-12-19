@@ -28,8 +28,14 @@ jobs:
           echo "Project is in $(dirname "$f")"
 
       - name: Build release APK
+        shell: bash
         working-directory: ${{ steps.loc.outputs.dir }}
-        run: gradle assembleRelease --stacktrace
+        run: |
+          gradle assembleRelease --console=plain 2>&1 | tee build.log || {
+            echo "=============== KOTLIN ERRORS ==============="
+            grep -E "^e: |error:" build.log | head -40
+            exit 1
+          }
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
